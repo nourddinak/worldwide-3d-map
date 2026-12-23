@@ -26,9 +26,9 @@
 
 </div>
 
-| Standard | Night |
+| Standard | Starlight |
 |---|---|
-| ![New York by day](docs/new-york-day.jpg) | ![The same view at night, with lit windows](docs/new-york-night.jpg) |
+| ![New York by day](docs/new-york-day.jpg) | ![The same view at night, with lit windows](docs/new-york-starlight.jpg) |
 
 <sub>Pictures: map data © OpenStreetMap contributors, OpenFreeMap, OpenMapTiles, Overture Maps, GlobalBuildingAtlas (TU Munich), Meta, Mapterhorn, Copernicus.</sub>
 
@@ -111,7 +111,7 @@ Some houses are still missing where no open source has them. The first visit to 
 | Share of roofs, usual heights | [Copernicus EMC-BUILT and GHSL](https://registry.opendata.aws/emc-built/), European Union | CC BY 4.0 |
 | Tree heights | [Meta canopy height](https://source.coop/tge-labs/meta-chm-v2) | CC BY 4.0 |
 | Terrain | [Mapterhorn](https://mapterhorn.com) | Credit required |
-| Satellite photos | Esri World Imagery; also Sentinel-2, NASA, IGN, swisstopo, USGS, Mapbox, MapTiler | It is unclear whether the Esri address without a key may be used on a public site. Get an ArcGIS key (`VITE_ARCGIS_KEY`) or choose another source |
+| Satellite photos, in the looks Satellite, Hybrid and Night | Esri World Imagery; also Sentinel-2, NASA, IGN, swisstopo, USGS, Mapbox, MapTiler | It is unclear whether the Esri address without a key may be used on a public site. Get an ArcGIS key (`VITE_ARCGIS_KEY`) or choose another source |
 | Search | [Photon](https://photon.komoot.io) or [Nominatim](https://nominatim.org) | Fair use; host your own for many visitors |
 | Weather | [Open-Meteo](https://open-meteo.com) | Free for non-commercial use |
 
