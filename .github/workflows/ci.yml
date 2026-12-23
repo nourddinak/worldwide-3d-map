@@ -18,3 +18,26 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - if: github.event_name == 'push' && github.repository == 'nourddinak/worldwide-3d-map'
+        run: npx vite build --base=/${{ github.event.repository.name }}/
+      - if: github.event_name == 'push' && github.repository == 'nourddinak/worldwide-3d-map'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  # Puts the finished site online once every check has passed.
+  publish:
+    needs: check
+    if: github.event_name == 'push' && github.repository == 'nourddinak/worldwide-3d-map'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
+      - id: site
+        uses: actions/deploy-pages@v4
