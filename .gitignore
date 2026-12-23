@@ -1,0 +1,33 @@
+# Installed and built
+node_modules/
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Keys and local settings
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# Logs and test reports
+*.log
+*.report.html
+*.report.json
+.lighthouseci/
+
+# Editors, tools and systems
+.claude/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Scratch files
+*.tmp
+*.tmp.*

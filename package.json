@@ -1,0 +1,63 @@
+{
+  "name": "worldwide-3d-map",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A realistic 3D map of the whole planet in the browser, made from open data",
+  "license": "MIT",
+  "author": "nourddinak",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nourddinak/worldwide-3d-map.git"
+  },
+  "homepage": "https://github.com/nourddinak/worldwide-3d-map#readme",
+  "bugs": "https://github.com/nourddinak/worldwide-3d-map/issues",
+  "keywords": [
+    "map",
+    "3d",
+    "webgl",
+    "maplibre",
+    "threejs",
+    "openstreetmap",
+    "react",
+    "typescript",
+    "gis"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test \"tests/*.test.ts\""
+  },
+  "dependencies": {
+    "@fontsource-variable/overpass": "^5.3.1",
+    "@mapbox/vector-tile": "^3.0.0",
+    "@turf/turf": "^7.5.1",
+    "earcut": "^3.2.5",
+    "geotiff": "^3.0.5",
+    "hyparquet": "^1.35.3",
+    "hyparquet-compressors": "^1.1.5",
+    "lucide-react": "^1.95.0",
+    "maplibre-gl": "^6.23.1",
+    "pbf": "^5.2.1",
+    "pmtiles": "^4.5.0",
+    "proj4": "^2.23.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.6.12",
+    "@types/proj4": "^2.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
