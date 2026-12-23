@@ -4,6 +4,9 @@
 
 **The whole planet in your browser, with real buildings, trees, streets and mountains in 3D. The 3D world is built from open data, and you need no account or key.**
 
+### [Open the live map](https://nourddinak.github.io/worldwide-3d-map/)
+
+[![Live map](https://img.shields.io/badge/live_map-open-2f7bff?logo=googleearth&logoColor=white)](https://nourddinak.github.io/worldwide-3d-map/)
 [![CI](https://github.com/nourddinak/worldwide-3d-map/actions/workflows/ci.yml/badge.svg)](https://github.com/nourddinak/worldwide-3d-map/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE)
 [![Pull requests welcome](https://img.shields.io/badge/pull_requests-welcome-2ea44f)](CONTRIBUTING.md)
@@ -159,6 +162,8 @@ Performance is held back by one thing: on a first visit the graphics card has to
 ## Putting it online
 
 `npm run build` makes a plain static site in `dist`. Any web host can serve it; no server code is needed. Turn on compression (most hosts do by default) and use HTTPS, because browsers only share your position over HTTPS. For a site in a subfolder, build with `npx vite build --base=/your-folder/`.
+
+The live map is published by [GitHub Actions](.github/workflows/ci.yml) to GitHub Pages after every change that passes the tests. For your own copy, put your repository's name in that file, and set Settings → Pages → Source to "GitHub Actions".
 
 Read the [data terms](#data-sources) first.
 
