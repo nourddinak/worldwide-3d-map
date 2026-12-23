@@ -27,6 +27,8 @@ export interface TileRequest {
   estimate: boolean
   /** Also build roof edges, balconies and rooftop units; only for tiles close to the viewer. */
   rich: boolean
+  /** This tile is on screen already, so a rough first version would be a step back. */
+  shown: boolean
   /** Where the buildings and tree heights found in satellite pictures are, if wanted. */
   detected?: string; canopy?: string
   /** Pictures of the whole Earth: how much of the ground lies under a roof, if wanted, and how tall buildings usually are. */
@@ -1008,7 +1010,7 @@ self.onmessage = async ({ data: req }: MessageEvent<TileRequest | MessagePort>) 
     const few = (tile.layers.building?.length ?? 0) < 150, early = few || req.rich ? find() : undefined
     const land = async () => { if (req.roofs && tile.layers.transportation) got.roofs = await ask('roofs', req.roofs, req) as Float32Array }
     const soil = few ? land() : undefined, tall = req.estimate ? ask('heights', req.usual, req).then((d) => { got.usual = d as Float32Array }) : undefined
-    let decided = few
+    let decided = few, complete = false
     const houses = more.then(async () => {
       const empty = few || sparse(req, tile, got.extra, got.ground)
       decided = true
@@ -1016,7 +1018,7 @@ self.onmessage = async ({ data: req }: MessageEvent<TileRequest | MessagePort>) 
       // A well-mapped city still misses the odd mall or school. Beside mapped houses, small shapes are courtyards and sheds, so only large ones count.
       got.large = true
       await early
-    })
+    }).then(() => { complete = true })
     const coast = findShore(req, tile).then((d) => { got.shore = d })
     const all = Promise.all([trees, houses, coast, tall]).then(() => true)
     void photo.then((image) => { if (image) self.postMessage({ key: req.key, revision: req.revision, photo: image } satisfies PhotoResult, { transfer: [image] }) })
@@ -1033,9 +1035,11 @@ self.onmessage = async ({ data: req }: MessageEvent<TileRequest | MessagePort>) 
     let detailed = !req.rich
     for (let shown = -1; !(await Promise.race([all, wait(450)]));) {
       const ready = { ...got, detected: decided ? got.detected : undefined, roofs: got.detected && got.roofs }
+      // Wait for the names and types of buildings; where the map hardly has any, for those seen from space.
+      if (req.shown && !(few ? complete : decided)) continue
       const parts = Object.values({ ...ready, shore: undefined }).filter(Boolean).length
       if (parts !== shown || !detailed) {
-        const rich = req.rich && shown >= 0
+        const rich = req.rich && (req.shown || shown >= 0)
         detailed ||= rich
         answer(rich, ready)
       }

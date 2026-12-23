@@ -257,7 +257,7 @@ export class ThreeMapLayer implements CustomLayerInterface {
     const west = lngFromX(x / n), east = lngFromX((x + 1) / n), north = latFromY(y / n), south = latFromY((y + 1) / n)
     const covers = (i: NonNullable<ThreeOptions['imagery']>) => !i.bounds || (west >= i.bounds[0] && south >= i.bounds[1] && east <= i.bounds[2] && north <= i.bounds[3])
     const req: TileRequest = {
-      key, z: Z, x, y, revision: this.revision, roofStyle: o.roofStyle, floor: o.floor, trees: o.trees, estimate: o.estimate, extra: o.extra, detected: o.detected, roofs: o.roofs, usual: o.usual, canopy: o.canopy, rich,
+      key, z: Z, x, y, revision: this.revision, roofStyle: o.roofStyle, floor: o.floor, trees: o.trees, estimate: o.estimate, extra: o.extra, detected: o.detected, roofs: o.roofs, usual: o.usual, canopy: o.canopy, rich, shown: this.tiles.has(key),
       url: this.url.replace('{z}', String(Z)).replace('{x}', String(((x % n) + n) % n)).replace('{y}', String(y)),
       skipKinds: o.models ? KINDS.flatMap((k, i) => (o.byKind[k] ? [i] : [])) : [],
       skipSpots: o.models ? o.placed.filter((p) => p.fit).map((p) => [(mercX(p.at[0]) - cx) / metre, (mercY(p.at[1]) - cy) / metre] as [number, number]).filter((p) => Math.hypot(...p) < 3000) : [],
