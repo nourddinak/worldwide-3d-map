@@ -2,7 +2,7 @@
 
 # Worldwide 3D map
 
-**The whole planet in your browser, with real buildings, trees, streets and mountains in 3D. Built only from open data, no account or key needed.**
+**The whole planet in your browser, with real buildings, trees, streets and mountains in 3D. The 3D world is built from open data, and you need no account or key.**
 
 [![CI](https://github.com/nourddinak/worldwide-3d-map/actions/workflows/ci.yml/badge.svg)](https://github.com/nourddinak/worldwide-3d-map/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE)
